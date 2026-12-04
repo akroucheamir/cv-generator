@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de CV Professionnel - Multi-modèles</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- html2pdf.js pour le téléchargement PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-full bg-slate-100 text-slate-800 flex flex-col font-sans overflow-hidden">
+
+    <!-- En-tête -->
+    <header class="bg-slate-900 text-white shadow-md z-20 px-6 py-3 flex items-center justify-between shrink-0">
+        <div class="flex items-center space-x-3">
+            <div class="bg-blue-600 p-2 rounded-lg text-white font-bold text-xl flex items-center justify-center w-10 h-10 shadow">
+                <i class="fa-solid fa-file-lines"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-lg tracking-wide">CVCraft Pro</h1>
+                <p class="text-xs text-slate-400">Générateur de CV multi-modèles</p>
+            </div>
+        </div>
+
+        <!-- Barre d'outils centrale : Modèles et Couleurs -->
+        <div class="hidden md:flex items-center space-x-6">
+            <!-- Sélecteur de modèle -->
+            <div class="flex items-center space-x-2 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
+                <span class="text-xs text-slate-400 font-medium uppercase tracking-wider">Modèle :</span>
+                <select id="templateSelect" class="bg-transparent text-white text-sm font-medium focus:outline-none cursor-pointer">
+                    <option value="modern" class="bg-slate-900 text-white">Moderne (2 colonnes)</option>
+                    <option value="executive" class="bg-slate-900 text-white">Exécutif (Serif)</option>
+                    <option value="minimal" class="bg-slate-900 text-white">Minimaliste</option>
+                    <option value="creative" class="bg-slate-900 text-white">Créatif (Bannière)</option>
+                    <option value="classic" class="bg-slate-900 text-white">Classique (1 colonne)</option>
+                    <option value="timeline" class="bg-slate-900 text-white">Timeline (1 colonne)</option>
+                </select>
+            </div>
+
+            <!-- Sélecteur de couleur d'accent -->
+            <div class="flex items-center space-x-2 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
+                <span class="text-xs text-slate-400 font-medium uppercase tracking-wider">Couleur :</span>
+                <div class="flex space-x-1.5 items-center" id="colorPicker">
+                    <button data-color="#2563eb" class="w-5 h-5 rounded-full bg-blue-600 ring-2 ring-white ring-offset-2 ring-offset-slate-900 transition hover:scale-110 focus:outline-none"></button>
+                    <button data-color="#0f172a" class="w-5 h-5 rounded-full bg-slate-900 transition hover:scale-110 focus:outline-none"></button>
+                    <button data-color="#059669" class="w-5 h-5 rounded-full bg-emerald-600 transition hover:scale-110 focus:outline-none"></button>
+                    <button data-color="#7c3aed" class="w-5 h-5 rounded-full bg-violet-600 transition hover:scale-110 focus:outline-none"></button>
+                    <button data-color="#dc2626" class="w-5 h-5 rounded-full bg-rose-600 transition hover:scale-110 focus:outline-none"></button>
+                    <button data-color="#d97706" class="w-5 h-5 rounded-full bg-amber-600 transition hover:scale-110 focus:outline-none"></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Boutons d'action -->
+        <div class="flex items-center space-x-3">
+            <button id="btnDemo" title="Remplir avec des données d'exemple" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium rounded-lg transition border border-slate-700 flex items-center space-x-2">
+                <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+                <span class="hidden sm:inline">Exemple</span>
+            </button>
+            <button id="btnReset" title="Réinitialiser le formulaire" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium rounded-lg transition border border-slate-700 flex items-center space-x-2">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span class="hidden sm:inline">Effacer</span>
+            </button>
+            <button id="btnDownload" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm rounded-lg shadow-lg shadow-blue-600/30 transition flex items-center space-x-2">
+                <i class="fa-solid fa-download"></i>
+                <span>Télécharger PDF</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Corps principal en mode Split Screen -->
+    <main class="flex-1 flex flex-col md:flex-row overflow-hidden">
+
+        <!-- Colonne Gauche : Formulaire de saisie -->
+        <section class="w-full md:w-[480px] lg:w-[520px] bg-white border-r border-slate-200 flex flex-col h-full shrink-0 shadow-lg z-10">
+
+            <!-- Navigation des onglets du formulaire -->
+            <div class="flex border-b border-slate-200 bg-slate-50 overflow-x-auto shrink-0 no-scrollbar">
+                <button data-tab="tab-personal" class="tab-btn flex-1 py-3 px-3 text-xs font-semibold text-blue-600 border-b-2 border-blue-600 bg-white flex flex-col items-center justify-center space-y-1 transition whitespace-nowrap">
+                    <i class="fa-solid fa-user text-sm"></i>
+                    <span>Infos</span>
+                </button>
+                <button data-tab="tab-summary" class="tab-btn flex-1 py-3 px-3 text-xs font-semibold text-slate-500 hover:text-slate-800 border-b-2 border-transparent flex flex-col items-center justify-center space-y-1 transition whitespace-nowrap">
+                    <i class="fa-solid fa-align-left text-sm"></i>
+                    <span>Résumé</span>
+                </button>
+                <button data-tab="tab-experience" class="tab-btn flex-1 py-3 px-3 text-xs font-semibold text-slate-500 hover:text-slate-800 border-b-2 border-transparent flex flex-col items-center justify-center space-y-1 transition whitespace-nowrap">
+                    <i class="fa-solid fa-briefcase text-sm"></i>
+                    <span>Expérience</span>
+                </button>
+                <button data-tab="tab-education" class="tab-btn flex-1 py-3 px-3 text-xs font-semibold text-slate-500 hover:text-slate-800 border-b-2 border-transparent flex flex-col items-center justify-center space-y-1 transition whitespace-nowrap">
+                    <i class="fa-solid fa-graduation-cap text-sm"></i>
+                    <span>Formation</span>
+                </button>
+                <button data-tab="tab-skills" class="tab-btn flex-1 py-3 px-3 text-xs font-semibold text-slate-500 hover:text-slate-800 border-b-2 border-transparent flex flex-col items-center justify-center space-y-1 transition whitespace-nowrap">
+                    <i class="fa-solid fa-cogs text-sm"></i>
+                    <span>Compétences</span>
+                </button>
+                <button data-tab="tab-accomplishments" class="tab-btn flex-1 py-3 px-3 text-xs font-semibold text-slate-500 hover:text-slate-800 border-b-2 border-transparent flex flex-col items-center justify-center space-y-1 transition whitespace-nowrap">
+                    <i class="fa-solid fa-trophy text-sm"></i>
+                    <span>Projets</span>
+                </button>
+            </div>
+
+            <!-- Contenu des onglets -->
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+
+                <!-- Onglet 1 : Informations personnelles -->
+                <div id="tab-personal" class="form-tab space-y-4">
+                    <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                        <h2 class="text-base font-bold text-slate-900 flex items-center space-x-2">
+                            <i class="fa-solid fa-user-circle text-blue-600"></i>
+                            <span>Informations Personnelles</span>
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Prénom</label>
+                            <input type="text" id="firstName" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="Jean">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Nom</label>
+                            <input type="text" id="lastName" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="Dupont">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Intitulé du poste / Rôle recherché</label>
+                        <input type="text" id="jobTitle" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="Développeur Full Stack Senior">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Email</label>
+                            <input type="email" id="email" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="jean.dupont@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Téléphone</label>
+                            <input type="text" id="phone" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="+33 6 12 34 56 78">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Ville, Pays</label>
+                            <input type="text" id="location" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="Paris, France">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">LinkedIn / Site web</label>
+                            <input type="text" id="website" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="linkedin.com/in/jeandupont">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Photo de profil (URL ou Fichier)</label>
+                        <div class="flex items-center space-x-3">
+                            <input type="text" id="photoUrl" class="flex-1 px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="https://images.unsplash.com/...">
+                            <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-lg text-xs font-medium border border-slate-300 transition flex items-center space-x-1">
+                                <i class="fa-solid fa-upload"></i>
+                                <span>Parcourir</span>
+                                <input type="file" id="photoFile" accept="image/*" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Onglet 2 : Résumé / Profil -->
+                <div id="tab-summary" class="form-tab space-y-4 hidden">
+                    <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                        <h2 class="text-base font-bold text-slate-900 flex items-center space-x-2">
+                            <i class="fa-solid fa-align-left text-blue-600"></i>
+                            <span>Résumé Professionnel</span>
+                        </h2>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Présentation courte & Objectifs</label>
+                        <textarea id="summaryText" rows="6" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="Développeur passionné avec plus de 5 ans d'expérience..."></textarea>
+                        <p class="text-xs text-slate-500 mt-1">Résumez en 3 à 4 phrases vos points forts et votre proposition de valeur.</p>
+                    </div>
+                </div>
+
+                <!-- Onglet 3 : Expériences professionnelles -->
+                <div id="tab-experience" class="form-tab space-y-4 hidden">
+                    <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                        <h2 class="text-base font-bold text-slate-900 flex items-center space-x-2">
+                            <i class="fa-solid fa-briefcase text-blue-600"></i>
+                            <span>Expériences Professionnelles</span>
+                        </h2>
+                        <button id="addExperienceBtn" class="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg text-xs font-semibold transition flex items-center space-x-1">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Ajouter</span>
+                        </button>
+                    </div>
+
+                    <div id="experiencesList" class="space-y-4">
+                        <!-- Généré dynamiquement en JS -->
+                    </div>
+                </div>
+
+                <!-- Onglet 4 : Formations -->
+                <div id="tab-education" class="form-tab space-y-4 hidden">
+                    <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                        <h2 class="text-base font-bold text-slate-900 flex items-center space-x-2">
+                            <i class="fa-solid fa-graduation-cap text-blue-600"></i>
+                            <span>Formations & Diplômes</span>
+                        </h2>
+                        <button id="addEducationBtn" class="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg text-xs font-semibold transition flex items-center space-x-1">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Ajouter</span>
+                        </button>
+                    </div>
+
+                    <div id="educationsList" class="space-y-4">
+                        <!-- Généré dynamiquement en JS -->
+                    </div>
+                </div>
+
+                <!-- Onglet 5 : Compétences & Langues -->
+                <div id="tab-skills" class="form-tab space-y-6 hidden">
+                    <!-- Compétences -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                            <h2 class="text-base font-bold text-slate-900 flex items-center space-x-2">
+                                <i class="fa-solid fa-cogs text-blue-600"></i>
+                                <span>Compétences</span>
+                            </h2>
+                            <button id="addSkillBtn" class="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg text-xs font-semibold transition flex items-center space-x-1">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Ajouter</span>
+                            </button>
+                        </div>
+                        <div id="skillsList" class="space-y-3">
+                            <!-- Généré dynamiquement -->
+                        </div>
+                    </div>
+
+                    <!-- Langues -->
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                            <h2 class="text-base font-bold text-slate-900 flex items-center space-x-2">
+                                <i class="fa-solid fa-globe text-blue-600"></i>
+                                <span>Langues</span>
+                            </h2>
+                            <button id="addLanguageBtn" class="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg text-xs font-semibold transition flex items-center space-x-1">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Ajouter</span>
+                            </button>
+                        </div>
+                        <div id="languagesList" class="space-y-3">
+                            <!-- Généré dynamiquement -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Onglet 6 : Accomplissements & Projets -->
+                <div id="tab-accomplishments" class="form-tab space-y-6 hidden">
+                    <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                        <h2 class="text-base font-bold text-slate-900 flex items-center space-x-2">
+                            <i class="fa-solid fa-trophy text-blue-600"></i>
+                            <span>Accomplissements & Projets</span>
+                        </h2>
+                        <button id="addAccomplishmentBtn" class="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg text-xs font-semibold transition flex items-center space-x-1">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Ajouter</span>
+                        </button>
+                    </div>
+                    <div id="accomplishmentsList" class="space-y-3">
+                        <!-- Généré dynamiquement en JS -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Pied de formulaire (Sauvegarde auto statut) -->
+            <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 shrink-0">
+                <span id="saveStatus" class="flex items-center space-x-1.5 text-emerald-600 font-medium">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Modifications sauvegardées</span>
+                </span>
+                <span class="text-slate-400">CVCraft v1.0</span>
+            </div>
+        </section>
+
+        <!-- Colonne Droite : Aperçu du CV en temps réel au format A4 -->
+        <section class="flex-1 bg-slate-200 overflow-y-auto p-4 md:p-8 flex items-center justify-center relative">
+
+            <!-- Contrôles mobiles de modèle / couleur (visibles uniquement sur petits écrans si besoin) -->
+            <div class="absolute top-4 right-4 md:hidden flex space-x-2 z-10">
+                <select id="mobileTemplateSelect" class="bg-white text-slate-800 text-xs font-medium px-2 py-1 rounded shadow border border-slate-300">
+                    <option value="modern">Moderne</option>
+                    <option value="executive">Exécutif</option>
+                    <option value="minimal">Minimaliste</option>
+                    <option value="creative">Créatif</option>
+                    <option value="classic">Classique</option>
+                    <option value="timeline">Timeline</option>
+                </select>
+            </div>
+
+            <!-- Conteneur feuille A4 -->
+            <div class="shadow-2xl bg-white transition-all duration-300 transform origin-top scale-95 sm:scale-100 my-auto" id="cvPreviewWrapper">
+                <div id="cvPreview" class="cv-template-modern" style="--accent-color: #2563eb;">
+                    <!-- Le contenu du CV est injecté dynamiquement par app.js selon le modèle choisi -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

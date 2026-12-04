@@ -1,0 +1,475 @@
+/* Format A4 exact pour l'aperçu et le PDF */
+#cvPreview {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 15mm 20mm;
+    background: #ffffff;
+    color: #1e293b;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+/* Cache les barres de défilement pour un look épuré */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* ==========================================
+   MODÈLE 1 : MODERNE (En-tête épuré, double colonne sidebar/main)
+   ========================================== */
+.cv-template-modern .cv-header {
+    display: flex;
+    align-items: center;
+    border-bottom: 3px solid var(--accent-color);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+}
+.cv-template-modern .cv-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--accent-color);
+    margin-right: 20px;
+    flex-shrink: 0;
+}
+.cv-template-modern .cv-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 2px;
+}
+.cv-template-modern .cv-subtitle {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent-color);
+    margin-bottom: 6px;
+}
+.cv-template-modern .cv-contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: #64748b;
+}
+.cv-template-modern .cv-contact-info i {
+    color: var(--accent-color);
+    margin-right: 4px;
+}
+
+.cv-template-modern .cv-body {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+}
+
+.cv-template-modern .cv-section-title {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-color);
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cv-template-modern .cv-item {
+    margin-bottom: 14px;
+}
+.cv-template-modern .cv-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+.cv-template-modern .cv-item-title {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 13.5px;
+}
+.cv-template-modern .cv-item-subtitle {
+    font-style: italic;
+    color: #475569;
+    font-size: 12.5px;
+}
+.cv-template-modern .cv-item-date {
+    font-size: 11.5px;
+    color: #64748b;
+    font-weight: 500;
+}
+.cv-template-modern .cv-item-desc {
+    font-size: 12.5px;
+    color: #334155;
+    margin-top: 3px;
+}
+
+
+/* ==========================================
+   MODÈLE 2 : EXÉCUTIF (Sobre, formel, police Serif Playfair Display)
+   ========================================== */
+.cv-template-executive {
+    font-family: 'Times New Roman', Times, serif;
+}
+.cv-template-executive .cv-header {
+    text-align: center;
+    border-bottom: 2px solid #1e293b;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+}
+.cv-template-executive .cv-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #0f172a;
+    text-transform: uppercase;
+}
+.cv-template-executive .cv-subtitle {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--accent-color);
+    margin: 4px 0 10px 0;
+}
+.cv-template-executive .cv-contact-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 12px;
+    color: #334155;
+}
+.cv-template-executive .cv-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #0f172a;
+    border-bottom: 1px solid var(--accent-color);
+    padding-bottom: 3px;
+    margin-top: 18px;
+    margin-bottom: 10px;
+}
+.cv-template-executive .cv-item {
+    margin-bottom: 12px;
+}
+.cv-template-executive .cv-item-header {
+    display: flex;
+    justify-content: space-between;
+}
+.cv-template-executive .cv-item-title {
+    font-weight: bold;
+    color: #0f172a;
+}
+.cv-template-executive .cv-item-date {
+    font-size: 12px;
+    color: #475569;
+}
+.cv-template-executive .cv-item-subtitle {
+    font-style: italic;
+    color: #334155;
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   MODÈLE 3 : MINIMALISTE (Épuré, grands espaces, lignes fines)
+   ========================================== */
+.cv-template-minimal {
+    font-family: 'Inter', sans-serif;
+}
+.cv-template-minimal .cv-header {
+    margin-bottom: 24px;
+}
+.cv-template-minimal .cv-title {
+    font-size: 32px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+}
+.cv-template-minimal .cv-subtitle {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent-color);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+    margin-bottom: 12px;
+}
+.cv-template-minimal .cv-contact-info {
+    font-size: 11.5px;
+    color: #64748b;
+    display: flex;
+    gap: 16px;
+}
+.cv-template-minimal .cv-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: #94a3b8;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+.cv-template-minimal .cv-item {
+    margin-bottom: 12px;
+}
+.cv-template-minimal .cv-item-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: #0f172a;
+}
+.cv-template-minimal .cv-item-subtitle {
+    color: #64748b;
+    font-size: 12px;
+}
+.cv-template-minimal .cv-item-date {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+
+/* ==========================================
+   MODÈLE 4 : CRÉATIF (Design audacieux avec bande latérale colorée ou en-tête marqué)
+   ========================================== */
+.cv-template-creative {
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+}
+.cv-template-creative .creative-top-banner {
+    background: var(--accent-color);
+    color: white;
+    padding: 24px 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.cv-template-creative .cv-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+}
+.cv-template-creative .cv-title {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+.cv-template-creative .cv-subtitle {
+    font-size: 14px;
+    opacity: 0.9;
+    font-weight: 500;
+}
+.cv-template-creative .creative-body {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+.cv-template-creative .cv-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    border-left: 3px solid var(--accent-color);
+    padding-left: 8px;
+    margin-bottom: 10px;
+    margin-top: 16px;
+}
+.cv-template-creative .badge-skill {
+    background: #f1f5f9;
+    color: #334155;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 500;
+    display: inline-block;
+    margin: 2px;
+}
+
+/* ==========================================
+   MODÈLE 5 : CLASSIQUE (1 seule colonne fluide)
+   ========================================== */
+.cv-template-classic {
+    font-family: 'Inter', sans-serif;
+}
+.cv-template-classic .cv-header {
+    text-align: center;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+}
+.cv-template-classic .cv-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+}
+.cv-template-classic .cv-subtitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-color);
+    margin: 3px 0 6px 0;
+}
+.cv-template-classic .cv-contact-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 11.5px;
+    color: #64748b;
+}
+.cv-template-classic .cv-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-color);
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 3px;
+    margin-top: 14px;
+    margin-bottom: 8px;
+}
+.cv-template-classic .cv-item {
+    margin-bottom: 10px;
+}
+.cv-template-classic .cv-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+.cv-template-classic .cv-item-title {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 13px;
+}
+.cv-template-classic .cv-item-subtitle {
+    font-style: italic;
+    color: #475569;
+    font-size: 12px;
+}
+.cv-template-classic .cv-item-date {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 500;
+}
+.cv-template-classic .cv-item-desc {
+    font-size: 12px;
+    color: #334155;
+    margin-top: 2px;
+}
+
+
+/* ==========================================
+   MODÈLE 6 : TIMELINE (1 colonne avec fil conducteur vertical)
+   ========================================== */
+.cv-template-timeline {
+    font-family: 'Inter', sans-serif;
+}
+.cv-template-timeline .cv-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #f8fafc;
+    padding: 16px;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-color);
+    margin-bottom: 18px;
+}
+.cv-template-timeline .cv-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent-color);
+}
+.cv-template-timeline .cv-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+}
+.cv-template-timeline .cv-subtitle {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-color);
+}
+.cv-template-timeline .cv-contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 4px;
+}
+.cv-template-timeline .cv-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #0f172a;
+    margin-top: 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.cv-template-timeline .cv-section-title i {
+    color: var(--accent-color);
+}
+.cv-template-timeline .timeline-container {
+    position: relative;
+    padding-left: 16px;
+    border-left: 2px solid #e2e8f0;
+    margin-left: 6px;
+}
+.cv-template-timeline .timeline-item {
+    position: relative;
+    margin-bottom: 12px;
+}
+.cv-template-timeline .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -21px;
+    top: 4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    border: 2px solid white;
+}
+.cv-template-timeline .cv-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+.cv-template-timeline .cv-item-title {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 13px;
+}
+.cv-template-timeline .cv-item-subtitle {
+    font-style: italic;
+    color: #475569;
+    font-size: 11.5px;
+}
+.cv-template-timeline .cv-item-date {
+    font-size: 11px;
+    color: var(--accent-color);
+    font-weight: 600;
+}
+.cv-template-timeline .cv-item-desc {
+    font-size: 12px;
+    color: #334155;
+    margin-top: 2px;
+}
