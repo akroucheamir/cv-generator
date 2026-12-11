@@ -694,14 +694,22 @@ function showSaveStatus(text) {
 }
 
 function updatePreview() {
-    const previewEl = document.getElementById('cvPreview');
-    if (!previewEl) return;
+    const previewWrapper = document.getElementById('cvPreview');
+    const loader = document.getElementById('cvPreviewLoader');
+    const content = document.getElementById('cvPreviewContent');
+
+    if (!previewWrapper || !content || !loader) return;
 
     try {
+        // Rendu défensif
         const accentColor = state.accentColor || '#2563eb';
         const template = state.template || 'modern';
-        previewEl.style.setProperty('--accent-color', accentColor);
-        previewEl.className = `cv-template-${template}`;
+        previewWrapper.style.setProperty('--accent-color', accentColor);
+        previewWrapper.className = `cv-template-${template}`;
+
+        // Cacher le loader, afficher le contenu
+        loader.classList.add('hidden');
+        content.classList.remove('hidden');
 
         const personal = state.personal || {};
         const summary = state.summary || '';
@@ -719,7 +727,7 @@ function updatePreview() {
                           skills.length === 0 && languages.length === 0 && accomplishments.length === 0;
 
         if (isEmptyCV) {
-            previewEl.innerHTML = `
+            content.innerHTML = `
                 <div class="flex flex-col items-center justify-center h-full min-h-[400px] text-center p-8 text-slate-400">
                     <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center text-2xl mb-4 border border-slate-200">
                         <i class="fa-solid fa-file-pen"></i>
@@ -1284,10 +1292,10 @@ function updatePreview() {
             `;
         }
 
-        previewEl.innerHTML = html;
+        content.innerHTML = html;
     } catch (err) {
         console.error('Erreur lors du rendu de l\'aperçu CV:', err);
-        previewEl.innerHTML = `
+        content.innerHTML = `
             <div class="flex flex-col items-center justify-center p-8 text-center text-rose-600 bg-rose-50 border border-rose-200 rounded-lg m-4">
                 <i class="fa-solid fa-triangle-exclamation text-3xl mb-2"></i>
                 <h3 class="font-bold text-sm mb-1">Erreur d'affichage de l'aperçu</h3>
