@@ -76,6 +76,13 @@
 
         <!-- Boutons d'action -->
         <div class="flex items-center space-x-3">
+            <button id="btnExport" title="Exporter en JSON" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium rounded-lg transition border border-slate-700">
+                <i class="fa-solid fa-file-export"></i>
+            </button>
+            <button id="btnImport" title="Importer un JSON" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium rounded-lg transition border border-slate-700">
+                <i class="fa-solid fa-file-import"></i>
+            </button>
+            <input type="file" id="importFile" accept=".json" class="hidden">
             <button id="btnDemo" title="Remplir avec des données d'exemple" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium rounded-lg transition border border-slate-700 flex items-center space-x-2">
                 <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
                 <span class="hidden sm:inline">Exemple</span>

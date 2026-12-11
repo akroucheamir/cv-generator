@@ -367,6 +367,71 @@ function initEventListeners() {
     if (btnDownload) {
         btnDownload.addEventListener('click', downloadPDF);
     }
+
+    // Export / Import JSON
+    const btnExport = document.getElementById('btnExport');
+    if (btnExport) {
+        btnExport.addEventListener('click', exportJSON);
+    }
+
+    const btnImport = document.getElementById('btnImport');
+    if (btnImport) {
+        btnImport.addEventListener('click', () => document.getElementById('importFile').click());
+    }
+
+    const importFileEl = document.getElementById('importFile');
+    if (importFileEl) {
+        importFileEl.addEventListener('change', importJSON);
+    }
+}
+
+// ==========================================
+// EXPORT / IMPORT JSON
+// ==========================================
+function exportJSON() {
+    const dataStr = JSON.stringify({ ...state, version: 1 }, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `CV_${state.personal.firstName || 'Mon'}_${state.personal.lastName || 'CV'}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showSaveStatus('CV exporté !');
+}
+
+function importJSON(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const importedState = JSON.parse(e.target.result);
+
+            // Validation basique de version et structure
+            if (importedState.version !== 1) {
+                alert('Version de fichier non supportée.');
+                return;
+            }
+
+            // Mise à jour de l'état avec fusion sécurisée
+            state = { ...defaultState, ...importedState };
+
+            // Re-initialisation du formulaire
+            initFormFields();
+            renderDynamicLists();
+            saveAndRefresh();
+            showSaveStatus('CV importé avec succès !');
+        } catch (err) {
+            console.error('Erreur import JSON:', err);
+            alert('Fichier JSON invalide ou corrompu.');
+        }
+    };
+    reader.readAsText(file);
+    event.target.value = ''; // Reset pour permettre le re-import du même fichier
 }
 
 // ==========================================
